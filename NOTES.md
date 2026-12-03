@@ -1,22 +1,23 @@
-# Feature notes: lab template
+# Lab notes: Docker image hardening
 
 ## Implementation
 
-- Added `lab-template/` with README, manifests, scripts and results folders.
-- Added `scripts/setup-kind.sh` and `scripts/delete-kind.sh`.
-- Scripts validate Docker, kind and kubectl and support `KIND_CLUSTER_NAME`.
+- Built an insecure variant from `python:3.12`.
+- Built a hardened variant from `python:3.12-slim` with a dedicated `app` user.
+- Added a local HTTP service and an automated build/report script.
+
+## Measurements
+
+- Insecure size: 412,105,828 bytes.
+- Hardened size: 43,265,927 bytes (about 89% smaller).
+- Insecure runtime user: `root` (UID 0).
+- Hardened runtime user: `app` (UID 999).
+- Trivy HIGH findings: 289 before, 54 after.
+- Trivy CRITICAL findings: 5 before, 0 after.
 
 ## Verification
 
-- `bash -n` passed for both scripts.
-- `git diff --check` passed.
-- Created `devops-labs` cluster successfully.
-- Node status: `Ready`.
-- Re-running setup detected and reused the existing cluster.
-- Delete script removed the cluster successfully.
-- Final check confirmed no Kind clusters remained.
-
-## Environment
-
-- Kind node image: `kindest/node:v1.35.1`
-- Kubernetes: `v1.35.1`
+- Both images built successfully.
+- Both containers served the expected HTTP response.
+- The hardened container started and ran as UID 999.
+- Temporary containers were removed after testing.

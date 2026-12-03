@@ -6,32 +6,21 @@ Build a set of small, finished labs that each prove one skill with a clear befor
 
 ## Context
 
-Labs are deliberately small (1–3 days). They can run on a local cluster (kind/k3d) or on the `homelab-gitops` cluster.
+Labs are deliberately small (1–3 days) and use a local environment with no cloud cost by default.
 
 ## Decisions
 
-- One folder per lab (`01-k8s-hardening/`, …), one branch per lab (`lab/<name>`).
-- Every lab ends with a results section: numbers, scan reports or timings.
-- Local kind/k3d cluster by default, so labs cost nothing.
-
-## Workflow
-
-Every feature follows the same steps. Nothing starts until Hani says "go".
-
-1. **Agree:** confirm the "Done when" for the feature.
-2. **Branch:** `git switch <branch>` (already created from `main`).
-3. **Build:** only that feature; keep notes in `NOTES.md`.
-4. **Check:** it runs from a clean state with the documented commands.
-5. **Review:** Hani checks it; repeat 3–4 until approved.
-6. **Merge:** merge into `main`, mark the feature Done below.
+- One folder per lab (`01-docker-hardening/`, `02-supply-chain/`, …), one branch per lab (`lab/<name>`).
+- Every lab ends with a measured results section.
+- Docker labs run without Kubernetes unless Kubernetes itself is the topic.
 
 ## Features
 
 | # | Feature | Branch | Done when | Status |
 |---|---|---|---|---|
 | 0 | Repo skeleton & lab template | `feature/lab-template` | Folder structure, lab README template, a script to spin up a local kind/k3d cluster | Done |
-| 1 | Lab 01: K8s hardening | `lab/k8s-hardening` | kube-bench CIS report → Kyverno policies → re-scan showing fixes | Planned |
-| 2 | Lab 02: Supply chain | `lab/supply-chain` | Trivy scan, SBOM, cosign-signed image, unsigned images blocked on deploy | Planned |
+| 1 | Lab 01: Docker image hardening | `lab/docker-hardening` | Insecure and hardened images built and compared using Trivy, image size and runtime user checks | Done |
+| 2 | Lab 02: Supply-chain security | `lab/supply-chain` | Trivy scan, SBOM, signed image and unsigned-image rejection | Planned |
 | 3 | Lab 03: Cost | `lab/cost` | OpenCost dashboard plus right-sizing, before/after cost table | Planned |
 | 4 | Lab 04: DR drill | `lab/dr-drill` | Namespace deleted and restored with Velero, restore time measured | Planned |
 
@@ -39,8 +28,3 @@ Every feature follows the same steps. Nothing starts until Hani says "go".
 
 - Portfolio Lab 1–4 cards, each linking to its lab folder
 - "View lab repository" button pointing to this repo
-
-## Open questions
-
-- [ ] Local cluster (kind/k3d) or the homelab cluster for labs?
-- [ ] Any other lab topics to add (chaos, eBPF/Cilium, Backstage)?

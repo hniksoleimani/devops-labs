@@ -1,0 +1,4 @@
+Insecure image size: 412105828 bytes
+Hardened image size: 43265927 bytes
+Insecure configured user: root
+Hardened configured user: app
