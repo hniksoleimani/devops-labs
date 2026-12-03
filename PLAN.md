@@ -29,7 +29,7 @@ Every feature follows the same steps. Nothing starts until Hani says "go".
 
 | # | Feature | Branch | Done when | Status |
 |---|---|---|---|---|
-| 0 | Repo skeleton & lab template | `feature/lab-template` | Folder structure, lab README template, a script to spin up a local kind/k3d cluster | Planned |
+| 0 | Repo skeleton & lab template | `feature/lab-template` | Folder structure, lab README template, a script to spin up a local kind/k3d cluster | Done |
 | 1 | Lab 01: K8s hardening | `lab/k8s-hardening` | kube-bench CIS report → Kyverno policies → re-scan showing fixes | Planned |
 | 2 | Lab 02: Supply chain | `lab/supply-chain` | Trivy scan, SBOM, cosign-signed image, unsigned images blocked on deploy | Planned |
 | 3 | Lab 03: Cost | `lab/cost` | OpenCost dashboard plus right-sizing, before/after cost table | Planned |
