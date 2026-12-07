@@ -25,3 +25,8 @@ Measured locally on December 7, 2026:
 | Pipeline result | Equivalent stages passed locally |
 
 Jenkins is available at http://127.0.0.1:8081; complete the initial setup and create a Pipeline job pointing to `04-jenkins/Jenkinsfile` to run inside Jenkins.
+
+## Screenshot evidence
+
+- [Jenkins login/setup page](screenshots/jenkins-login.png)
+- [Pipeline stages and Trivy artifact](screenshots/pipeline-stages.png)

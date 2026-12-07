@@ -36,6 +36,16 @@ docker exec 04-jenkins-jenkins-1 cat /var/jenkins_home/secrets/initialAdminPassw
 
 The Trivy report is archived as `04-jenkins/results/trivy.txt` and as a Jenkins artifact.
 
+## Evidence
+
+### Jenkins setup
+
+![Jenkins login page](results/screenshots/jenkins-login.png)
+
+### Pipeline stages and artifact
+
+![Jenkins pipeline stages and Trivy artifact](results/screenshots/pipeline-stages.png)
+
 ## Cleanup
 
 ```bash
