@@ -19,3 +19,10 @@ Measured locally with Docker and Trivy on December 4, 2026.
 ## Result
 
 The slim image reduced HIGH findings from 289 to 54 and removed all 5 CRITICAL findings in this scan. Image size fell from about 412 MB to 43 MB (about 89%).
+
+## Screenshot evidence
+
+- [Trivy before/after](screenshots/trivy-before-after.png)
+- [Runtime user verification](screenshots/runtime-user.png)
+
+Current Trivy totals: insecure 397 HIGH / 6 CRITICAL; hardened 54 HIGH / 0 CRITICAL.
