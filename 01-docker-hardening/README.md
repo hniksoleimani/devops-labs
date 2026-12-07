@@ -52,6 +52,16 @@ trivy image --severity HIGH,CRITICAL docker-hardening:hardened
 
 Measured results are recorded in `results/README.md`.
 
+## Evidence
+
+### Trivy before/after
+
+![Trivy before/after comparison](results/screenshots/trivy-before-after.png)
+
+### Runtime user verification
+
+![Insecure and hardened runtime users](results/screenshots/runtime-user.png)
+
 ## Lessons learned
 
 - A smaller base image can reduce package and image-size exposure.
