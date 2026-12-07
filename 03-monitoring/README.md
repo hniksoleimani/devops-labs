@@ -35,6 +35,20 @@ This starts eight CPU-heavy containers for 90 seconds. Watch:
 
 The alert should become active after CPU usage remains above 75% for one minute.
 
+## Evidence
+
+### Grafana baseline
+
+![Grafana baseline dashboard](results/screenshots/grafana-baseline.png)
+
+### Grafana under CPU stress
+
+![Grafana dashboard during CPU stress](results/screenshots/grafana-cpu-stress.png)
+
+### Prometheus alert firing
+
+![Prometheus HighCPUUsage alert firing](results/screenshots/prometheus-alert-firing.png)
+
 ## Results
 
 Record dashboard observations and alert timing in `results/README.md`.

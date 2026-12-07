@@ -16,6 +16,12 @@ Run the lab and record screenshots or values here.
 - Alert activation time
 - Alert recovery time
 
+## Screenshots
+
+- [Grafana baseline](screenshots/grafana-baseline.png)
+- [Grafana under CPU stress](screenshots/grafana-cpu-stress.png)
+- [Prometheus alert firing](screenshots/prometheus-alert-firing.png)
+
 ## Verified run
 
 Measured on December 7, 2026:
