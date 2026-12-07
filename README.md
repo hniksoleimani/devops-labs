@@ -8,8 +8,8 @@ Short, focused **hands-on labs**: one idea each, with steps, results and what I 
 
 | Lab | Topic | Status |
 |---|---|---|
-| 01 | Docker image hardening (Dockerfile + Trivy) | Planned |
-| 02 | Supply-chain security (Trivy, SBOM, cosign) | Planned |
+| 01 | Docker image hardening (Dockerfile + Trivy) | Done |
+| 02 | Supply-chain security (Trivy, SBOM, deployment gate) | Done |
 | 03 | Cost optimisation (OpenCost + right-sizing) | Planned |
 | 04 | Disaster-recovery drill (Velero) | Planned |
 

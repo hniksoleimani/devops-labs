@@ -21,3 +21,27 @@
 - Both containers served the expected HTTP response.
 - The hardened container started and ran as UID 999.
 - Temporary containers were removed after testing.
+
+# Lab notes: Supply-chain evidence
+
+## Implementation
+
+- Built `supply-chain-lab:1.0.0` from `python:3.12-slim`.
+- Generated a Trivy vulnerability report.
+- Generated a CycloneDX SBOM with Syft.
+- Added an exit-code-based vulnerability deployment gate.
+
+## Measurements
+
+- Trivy HIGH findings: 54.
+- Trivy CRITICAL findings: 0.
+- CycloneDX SBOM: generated successfully.
+- CRITICAL gate: exit code 0.
+- HIGH gate: exit code 1.
+
+## Verification
+
+- The image built successfully.
+- Trivy and Syft completed through containerized tools.
+- The CRITICAL gate passed.
+- The HIGH gate failed as designed.
