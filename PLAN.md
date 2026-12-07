@@ -20,7 +20,7 @@ Labs are deliberately small (1–3 days) and use a local environment with no clo
 |---|---|---|---|---|
 | 0 | Repo skeleton & lab template | `feature/lab-template` | Folder structure, lab README template, a script to spin up a local kind/k3d cluster | Done |
 | 1 | Lab 01: Docker image hardening | `lab/docker-hardening` | Insecure and hardened images built and compared using Trivy, image size and runtime user checks | Done |
-| 2 | Lab 02: Supply-chain security | `lab/supply-chain` | Trivy scan, SBOM, signed image and unsigned-image rejection | Planned |
+| 2 | Lab 02: Supply-chain security | `lab/supply-chain` | Trivy scan, SBOM, signed image and unsigned-image rejection | Done |
 | 3 | Lab 03: Cost | `lab/cost` | OpenCost dashboard plus right-sizing, before/after cost table | Planned |
 | 4 | Lab 04: DR drill | `lab/dr-drill` | Namespace deleted and restored with Velero, restore time measured | Planned |
 
