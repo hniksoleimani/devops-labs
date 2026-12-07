@@ -68,3 +68,26 @@
 - Node Exporter exposed CPU metrics.
 - Grafana dashboard API returned `Host Monitoring`.
 - `HighCPUUsage` moved from pending to firing.
+
+# Lab notes: Jenkins CI/CD
+
+## Implementation
+
+- Started Jenkins with Docker outside of Docker access.
+- Added a declarative pipeline with test, build, scan and smoke-test stages.
+- Archived the Trivy report as a Jenkins artifact.
+
+## Measurements
+
+- Unit test: 1 passed.
+- Trivy HIGH findings: 54.
+- Trivy CRITICAL findings: 0.
+- Smoke test: returned `Jenkins CI/CD lab`.
+
+## Verification
+
+- Jenkins login page returned successfully.
+- Unit test container passed.
+- Docker image built successfully.
+- Trivy generated a report.
+- Smoke-test container served HTTP successfully.

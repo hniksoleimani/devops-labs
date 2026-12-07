@@ -11,7 +11,7 @@ Short, focused **hands-on labs**: one idea each, with steps, results and what I 
 | 01 | Docker image hardening (Dockerfile + Trivy) | Done |
 | 02 | Supply-chain security (Trivy, SBOM, deployment gate) | Done |
 | 03 | Host monitoring (Prometheus + Grafana) | Done |
-| 04 | Disaster-recovery drill (Velero) | Planned |
+| 04 | Jenkins CI/CD (tests, Docker, Trivy) | Done |
 
 ## Lab format
 

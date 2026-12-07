@@ -1,0 +1,55 @@
+pipeline {
+    agent any
+
+    environment {
+        IMAGE = 'jenkins-cicd-lab:1.0.0'
+    }
+
+    stages {
+        stage('Unit test') {
+            steps {
+                sh 'docker run --rm -v "$WORKSPACE/04-jenkins/app:/app" -w /app python:3.12-slim python -m unittest -v'
+            }
+        }
+
+        stage('Build image') {
+            steps {
+                sh 'docker build -t "$IMAGE" -f 04-jenkins/Dockerfile 04-jenkins'
+            }
+        }
+
+        stage('Trivy scan') {
+            steps {
+                sh '''mkdir -p 04-jenkins/results
+docker run --rm -v /var/run/docker.sock:/var/run/docker.sock aquasec/trivy:latest image --severity HIGH,CRITICAL --format table "$IMAGE" | tee 04-jenkins/results/trivy.txt'''
+                archiveArtifacts artifacts: '04-jenkins/results/trivy.txt', fingerprint: true
+            }
+        }
+
+        stage('Smoke test') {
+            steps {
+                sh '''docker rm -f jenkins-cicd-smoke >/dev/null 2>&1 || true
+docker run -d --name jenkins-cicd-smoke -p 8082:8080 "$IMAGE" >/dev/null
+for i in $(seq 1 20); do
+  if curl -fsS http://127.0.0.1:8082/ >/dev/null; then exit 0; fi
+  sleep 1
+done
+exit 1'''
+            }
+            post {
+                always {
+                    sh 'docker rm -f jenkins-cicd-smoke >/dev/null 2>&1 || true'
+                }
+            }
+        }
+    }
+
+    post {
+        success {
+            echo 'Jenkins pipeline passed: test, build, scan and smoke test completed.'
+        }
+        failure {
+            echo 'Jenkins pipeline failed. Check the stage and console log.'
+        }
+    }
+}
