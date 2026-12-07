@@ -45,3 +45,26 @@
 - Trivy and Syft completed through containerized tools.
 - The CRITICAL gate passed.
 - The HIGH gate failed as designed.
+
+# Lab notes: Host monitoring with Prometheus and Grafana
+
+## Implementation
+
+- Ran Node Exporter for host metrics.
+- Ran Prometheus with a 75% CPU alert rule.
+- Provisioned Grafana with Prometheus and a host monitoring dashboard.
+- Used eight Alpine containers to generate CPU load.
+
+## Measurements
+
+- CPU usage during stress: 99.92%.
+- Alert threshold: above 75%.
+- Alert duration: 60 seconds.
+- Final alert state: firing.
+
+## Verification
+
+- Prometheus and Grafana health endpoints passed.
+- Node Exporter exposed CPU metrics.
+- Grafana dashboard API returned `Host Monitoring`.
+- `HighCPUUsage` moved from pending to firing.
