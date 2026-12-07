@@ -50,6 +50,16 @@ The result depends on the current vulnerability database. To demonstrate a stric
 02-supply-chain/scripts/cleanup.sh
 ```
 
+## Evidence
+
+### Trivy summary
+
+![Trivy supply-chain summary](results/screenshots/trivy-summary.png)
+
+### CycloneDX SBOM
+
+![CycloneDX SBOM summary](results/screenshots/sbom-summary.png)
+
 ## Lessons learned
 
 Record concrete scan counts and gate behavior in `results/README.md`.

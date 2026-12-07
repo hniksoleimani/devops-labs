@@ -16,3 +16,8 @@ Measured locally with Docker, Trivy, and Syft on December 7, 2026.
 - The CRITICAL-only gate passed: exit code `0`.
 - The HIGH-and-above gate failed: exit code `1`.
 - This demonstrates that one image can pass or fail a deployment gate based on the configured severity threshold.
+
+## Screenshot evidence
+
+- [Trivy summary](screenshots/trivy-summary.png)
+- [CycloneDX SBOM summary](screenshots/sbom-summary.png)
